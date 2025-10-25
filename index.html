@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fatoumala Malga | Développeuse Full Stack</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+    rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- AOS Animation -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+    .certification-card {
+      background: white;
+      border-radius: 15px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .certification-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .certification-icon {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .certification-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--dark);
+    }
+
+    .certification-issuer {
+      color: var(--primary);
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .certification-date {
+      color: #6c757d;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .certification-badge {
+      margin-bottom: 1rem;
+    }
+
+    .certification-badge .badge {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.75rem;
+    }
+
+
+    :root {
+      --primary: #6c63ff;
+      --secondary: #4a44c9;
+      --accent: #ff6584;
+      --dark: #212529;
+      --light: #f8f9fa;
+      --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: #495057;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .navbar {
+      padding: 1.2rem 0;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.8rem;
+    }
+
+    .navbar-solid {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      padding: 0.8rem 0;
+    }
+
+    .hero-section {
+      background: var(--gradient);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,224L48,213.3C96,203,192,181,288,160C384,139,480,117,576,122.7C672,128,768,160,864,170.7C960,181,1056,171,1152,165.3C1248,160,1344,160,1392,160L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center bottom;
+    }
+
+    .hero-content {
+      z-index: 1;
+    }
+
+    .profile-img {
+      width: 280px;
+      height: 280px;
+      object-fit: cover;
+      border: 5px solid white;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .section-title {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--gradient);
+    }
+
+    .center-title::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .skill-card {
+      background: white;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Nouveau style pour les cartes de projet */
+    .project-card {
+      border: none;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-img {
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(108, 99, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-overlay-content {
+      text-align: center;
+      color: white;
+    }
+
+    .tech-tag {
+      display: inline-block;
+      background: var(--light);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin: 0.2rem;
+      color: var(--dark);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 3rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 0;
+      height: 100%;
+      width: 2px;
+      background: var(--primary);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -3rem;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--light);
+      color: var(--dark);
+      transition: all 0.3s ease;
+      margin-right: 0.5rem;
+    }
+
+    .social-icon:hover {
+      background: var(--gradient);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 0 2rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+    }
+
+    /* Styles pour la modal de projet */
+    .project-modal .modal-content {
+      border-radius: 15px;
+      border: none;
+      overflow: hidden;
+    }
+
+    .project-modal .modal-header {
+      border-bottom: 1px solid #e9ecef;
+      padding: 1.5rem;
+    }
+
+    .project-modal .modal-body {
+      padding: 0;
+    }
+
+    .project-video-container {
+      position: relative;
+      padding-bottom: 56.25%;
+      /* 16:9 Aspect Ratio */
+      height: 0;
+      overflow: hidden;
+    }
+
+    .project-video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .project-details {
+      padding: 1.5rem;
+    }
+
+    .project-features {
+      margin-top: 1.5rem;
+    }
+
+    .project-links {
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .profile-img {
+        width: 200px;
+        height: 200px;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .project-modal .modal-dialog {
+        margin: 0.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">FM</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">À propos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#skills">Compétences</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#education">Parcours</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projects">Projets</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <!-- Hero Section -->
+  <section class="hero-section" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-6 hero-text" data-aos="fade-right">
+          <h6 class="text-uppercase mb-3">Développeuse Full Stack | Web, Mobile & Bases de données</h6>
+          <h1 class="display-3 fw-bold mb-4">Fatoumala Malga</h1>
+          <p class="lead mb-4">Je transforme des idées innovantes en solutions numériques élégantes et performantes.</p>
+          <a href="#projects" class="btn btn-light btn-lg">Voir mes projets</a>
+        </div>
+        <div class="col-lg-6 text-center" data-aos="fade-left">
+          <img src="images/moi.png" alt="Fatoumala Malga" class="profile-img">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-5" id="about" style="background: #f8f9fa;">
+    <div class="container py-5">
+      <div class="row">
+        <div class="col-lg-6" data-aos="fade-right">
+          <h2 class="section-title">À propos de moi</h2>
+          <p class="lead">Je suis une développeuse full stack passionnée par la création d'applications web et mobiles
+            innovantes.</p>
+          <p>Diplômée du programme de Programmation informatique du Collège La Cité avec une moyenne cumulative de
+            4.15/4.3 et une mention "Grande distinction", je maîtrise l'ensemble du cycle de développement, du front-end
+            au back-end.</p>
+          <p>Mon objectif est de concevoir des expériences numériques qui allient performance, élégance et
+            fonctionnalité, tout en répondant parfaitement aux besoins des utilisateurs.</p>
+          <div class="d-flex mt-4">
+            <a href="#contact" class="btn btn-primary me-3">Me contacter</a>
+            <a href="#" class="btn btn-outline-primary">Télécharger mon CV</a>
+          </div>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+          <div class="row mt-5 mt-lg-0">
+            <div class="col-sm-6 mb-4">
+              <div class="skill-card text-center">
+                <div class="skill-icon">
+                  <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h5>Applications Mobiles</h5>
+                <p>Développement natif et cross-platform pour iOS et Android</p>
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <div class="skill-card text-center">
+                <div class="skill-icon">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <h5>Développement Web</h5>
+                <p>Applications web modernes et responsives avec technologies front-end et back-end</p>
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <div class="skill-card text-center">
+                <div class="skill-icon">
+                  <i class="fas fa-database"></i>
+                </div>
+                <h5>Bases de Données</h5>
+                <p>Conception et gestion de bases de données relationnelles et non-relationnelles</p>
+              </div>
+            </div>
+            <div class="col-sm-6 mb-4">
+              <div class="skill-card text-center">
+                <div class="skill-icon">
+                  <i class="fas fa-server"></i>
+                </div>
+                <h5>Architecture Logicielle</h5>
+                <p>Conception de systèmes robustes, scalables et maintenables</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="py-5" id="skills">
+    <div class="container py-5">
+      <h2 class="section-title text-center center-title" data-aos="fade-down">Mes Compétences</h2>
+      <p class="text-center mb-5" data-aos="fade-down">Un panorama de mes compétences techniques et des technologies que
+        je maîtrise</p>
+
+      <div class="row">
+        <div class="col-md-6 mb-4" data-aos="fade-right">
+          <h4 class="mb-3">Développement Front-end</h4>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>HTML5 / CSS3</span>
+              <span>95%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 95%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>JavaScript / TypeScript</span>
+              <span>90%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 90%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>React.js / Vue.js</span>
+              <span>85%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 85%; background: var(--gradient);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4" data-aos="fade-left">
+          <h4 class="mb-3">Développement Back-end</h4>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>Node.js / Express</span>
+              <span>88%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 88%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>Python / Django</span>
+              <span>82%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 82%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>PHP / Laravel</span>
+              <span>80%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 80%; background: var(--gradient);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4" data-aos="fade-right">
+          <h4 class="mb-3">Bases de Données</h4>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>MySQL / PostgreSQL</span>
+              <span>90%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 90%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>MongoDB</span>
+              <span>85%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 85%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>Redis</span>
+              <span>75%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 75%; background: var(--gradient);"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4" data-aos="fade-left">
+          <h4 class="mb-3">Mobile & autres</h4>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>React Native</span>
+              <span>85%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 85%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>Flutter</span>
+              <span>80%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 80%; background: var(--gradient);"></div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <span>DevOps / AWS</span>
+              <span>75%</span>
+            </div>
+            <div class="progress" style="height: 8px;">
+              <div class="progress-bar" style="width: 75%; background: var(--gradient);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section class="py-5" id="education" style="background: #f8f9fa;">
+    <div class="container py-5">
+      <h2 class="section-title text-center center-title" data-aos="fade-down">Mon Parcours</h2>
+      <p class="text-center mb-5" data-aos="fade-down">Mon parcours académique et mes formations</p>
+
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="timeline">
+            <div class="timeline-item" data-aos="fade-up">
+              <h4>DEC - Programmation Informatique</h4>
+              <p class="text-primary">Collège La Cité, Ottawa, Canada</p>
+              <p class="text-muted">2023 - 2025 | Mention: Grande distinction (MPC 4.15/4.33)</p>
+              <p>Formation complète en développement web et mobile, bases de données, conception de systèmes et gestion
+                de projets.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up">
+              <h4>Baccalauréat - Sciences Expérimentales</h4>
+              <p class="text-primary">Lycée Kodonso</p>
+              <p class="text-muted">Jusqu'à Août 2022</p>
+              <p>Formation scientifique avec spécialisation en mathématiques et sciences physiques.</p>
+            </div>
+
+            <div class="timeline-item" data-aos="fade-up">
+              <h4>Diplôme d'Études Fondamentales (DEF)</h4>
+              <p class="text-primary">Momo School</p>
+              <p class="text-muted">Jusqu'à Juin 2019</p>
+              <p>Parcours scolaire général avec excellence académique.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Certifications Section -->
+  <section class="py-5" id="certifications" style="background: #f8f9fa;">
+    <div class="container py-5">
+      <h2 class="section-title text-center center-title" data-aos="fade-down">Mes Certifications</h2>
+      <p class="text-center mb-5" data-aos="fade-down">Certifications professionnelles obtenues via Microsoft, LinkedIn
+        Learning et d'autres plateformes</p>
+
+      <div class="row justify-content-center">
+        <!-- Certification Microsoft -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="certification-card text-center h-100">
+            <div class="certification-icon mb-3">
+              <i class="fab fa-microsoft fa-3x" style="color: #737373;"></i>
+            </div>
+            <h5 class="certification-title">Career Essentials in Data Analysis</h5>
+            <p class="certification-issuer">Microsoft & LinkedIn</p>
+            <p class="certification-date">2025</p>
+            <div class="certification-badge">
+              <span class="badge bg-primary">Data Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification SQL -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="certification-card text-center h-100">
+            <div class="certification-icon mb-3">
+              <i class="fas fa-database fa-3x" style="color: #336791;"></i>
+            </div>
+            <h5 class="certification-title">SQL Server 2022 pour Développeurs</h5>
+            <p class="certification-issuer">Formation Murach's SQL Server</p>
+            <p class="certification-date">2024</p>
+            <div class="certification-badge">
+              <span class="badge bg-success">Base de données</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certification Développement Web -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="certification-card text-center h-100">
+            <div class="certification-icon mb-3">
+              <i class="fas fa-laptop-code fa-3x" style="color: #6c63ff;"></i>
+            </div>
+            <h5 class="certification-title">Développement Web Moderne</h5>
+            <p class="certification-issuer">OpenClassrooms</p>
+            <p class="certification-date">2024</p>
+            <div class="certification-badge">
+              <span class="badge bg-info">Développement Web</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="py-5" id="projects">
+    <div class="container py-5">
+      <h2 class="section-title text-center center-title" data-aos="fade-down">Mes Projets</h2>
+      <p class="text-center mb-5" data-aos="fade-down">Une sélection de mes réalisations techniques</p>
+
+      <div class="row">
+        <!-- TaskBloom -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#taskbloomModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%236c63ff'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>TaskBloom - Gestion de tâches</text></svg>"
+                class="card-img-top project-img" alt="TaskBloom">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">TaskBloom</h5>
+              <p class="card-text">Outil collaboratif de gestion de tâches avec tableau Kanban interactif, planification
+                Agile et modèle freemium.</p>
+              <div class="mb-3">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">Express</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Racine Africaine -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#racineModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%234a44c9'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>Racine Africaine - Culture</text></svg>"
+                class="card-img-top project-img" alt="Racine Africaine">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Racine Africaine</h5>
+              <p class="card-text">Site web moderne et responsive dédié à la promotion de la culture africaine.</p>
+              <div class="mb-3">
+                <span class="tech-tag">HTML/CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SGES -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#sgesModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%23ff6584'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>SGES - Événements scolaires</text></svg>"
+                class="card-img-top project-img" alt="SGES">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">SGES</h5>
+              <p class="card-text">Système de gestion d'événements scolaires avec création, inscriptions et suivi de
+                participation.</p>
+              <div class="mb-3">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">SQLite</span>
+                <span class="tech-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RestauMap -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#restauModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%236c63ff'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>RestauMap - iOS</text></svg>"
+                class="card-img-top project-img" alt="RestauMap">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">RestauMap (iOS)</h5>
+              <p class="card-text">Application iOS pour localiser des restaurants, afficher des itinéraires et
+                sauvegarder les favoris.</p>
+              <div class="mb-3">
+                <span class="tech-tag">SwiftUI</span>
+                <span class="tech-tag">MapKit</span>
+                <span class="tech-tag">Core Data</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Climat Canada -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#climatModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%234a44c9'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>Climat Canada - Données</text></svg>"
+                class="card-img-top project-img" alt="Climat Canada">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">Climat Canada</h5>
+              <p class="card-text">Base de données relationnelle complète pour données météorologiques avec
+                visualisation Power BI.</p>
+              <div class="mb-3">
+                <span class="tech-tag">SQL</span>
+                <span class="tech-tag">Power BI</span>
+                <span class="tech-tag">Visualisation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COOP-BOT -->
+        <div class="col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-card" data-bs-toggle="modal" data-bs-target="#coopModal">
+            <div class="position-relative">
+              <img
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'><rect width='400' height='200' fill='%23ff6584'/><text x='200' y='100' font-family='Arial' font-size='20' text-anchor='middle' fill='white'>COOP-BOT - Chatbot</text></svg>"
+                class="card-img-top project-img" alt="COOP-BOT">
+              <div class="project-overlay">
+                <div class="project-overlay-content">
+                  <i class="fas fa-play-circle fa-3x mb-2"></i>
+                  <p>Voir la démonstration</p>
+                </div>
+              </div>
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">COOP-BOT</h5>
+              <p class="card-text">Chatbot intelligent avec API d'IA et connexion à base de données pour gestion de FAQ.
+              </p>
+              <div class="mb-3">
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">AI</span>
+                <span class="tech-tag">SQLite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section avec Formspree -->
+  <section class="py-5" id="contact" style="background: #f8f9fa;">
+    <div class="container py-5">
+      <h2 class="section-title text-center center-title" data-aos="fade-down">Contactez-moi</h2>
+      <p class="text-center mb-5" data-aos="fade-down">N'hésitez pas à me contacter pour discuter de projets ou
+        opportunités</p>
+
+      <div class="row">
+        <!-- Formulaire de Contact -->
+        <div class="col-lg-8 mx-auto" data-aos="fade-up">
+          <div class="card shadow">
+            <div class="card-body p-5">
+              <form id="contactForm" action="https://formspree.io/f/mqayqvkq" method="POST">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label for="name" class="form-label">Nom complet *</label>
+                    <input type="text" class="form-control" id="name" name="name" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Adresse email *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Sujet *</label>
+                  <input type="text" class="form-control" id="subject" name="subject" required>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Message *</label>
+                  <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                  <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                  Envoyer le message
+                </button>
+                <div id="formMessage" class="mt-3"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Informations de Contact -->
+        <div class="col-lg-4 mt-5 mt-lg-0" data-aos="fade-left">
+          <div class="contact-info">
+            <div class="contact-item d-flex align-items-center mb-4">
+              <div class="contact-icon me-3">
+                <i class="fas fa-envelope fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Email</h5>
+                <p>fatoumaiga2006@gmail.com</p>
+              </div>
+            </div>
+            <div class="contact-item d-flex align-items-center mb-4">
+              <div class="contact-icon me-3">
+                <i class="fas fa-phone fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Téléphone</h5>
+                <p>+1 (343) 843-1804</p>
+              </div>
+            </div>
+            <div class="contact-item d-flex align-items-center mb-4">
+              <div class="contact-icon me-3">
+                <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Localisation</h5>
+                <p>Ottawa, Canada</p>
+              </div>
+            </div>
+            <div class="contact-item d-flex align-items-center mb-4">
+              <div class="contact-icon me-3">
+                <i class="fas fa-clock fa-2x text-primary"></i>
+              </div>
+              <div>
+                <h5>Disponibilité</h5>
+                <p>Lun - Ven: 9h - 18h</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .contact-info {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-item {
+      padding: 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      background: #f8f9fa;
+      transform: translateX(5px);
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(108, 99, 255, 0.1);
+      border-radius: 50%;
+    }
+
+    #formMessage {
+      min-height: 50px;
+    }
+
+    .alert {
+      border-radius: 10px;
+      border: none;
+    }
+  </style>
+
+  <script>
+    // Script pour gérer l'envoi du formulaire avec Formspree
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const spinner = submitBtn.querySelector('.spinner-border');
+      const formMessage = document.getElementById('formMessage');
+      const formData = new FormData(this);
+
+      // Afficher le spinner
+      spinner.classList.remove('d-none');
+      submitBtn.disabled = true;
+      formMessage.innerHTML = '';
+
+      try {
+        const response = await fetch(this.action, {
+          method: 'POST',
+          body: formData,
+          headers: {
+            'Accept': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          formMessage.innerHTML = `
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>Message envoyé avec succès !</strong> Je vous répondrai dans les plus brefs délais.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+          document.getElementById('contactForm').reset();
+        } else {
+          throw new Error('Erreur lors de l\'envoi');
+        }
+      } catch (error) {
+        formMessage.innerHTML = `
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>Erreur !</strong> Une erreur s'est produite lors de l'envoi du message. Veuillez réessayer.
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+      } finally {
+        spinner.classList.add('d-none');
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Animation pour les éléments de contact
+    document.addEventListener('DOMContentLoaded', function () {
+      const contactItems = document.querySelectorAll('.contact-item');
+      contactItems.forEach((item, index) => {
+        item.style.animationDelay = `${index * 0.1}s`;
+        item.classList.add('animate__animated', 'animate__fadeInLeft');
+      });
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h4 class="text-white mb-4">Fatoumala Malga</h4>
+          <p>Développeuse Full Stack passionnée par la création de solutions numériques innovantes et performantes.</p>
+        </div>
+        <div class="col-lg-4 mb-4 mb-lg-0">
+          <h4 class="text-white mb-4">Me suivre</h4>
+          <div class="d-flex">
+            <div class="d-flex">
+              <a href="https://www.linkedin.com/in/fatoumata-maiga-67a7252a2/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_verification_details%3BvrEISgTVSrGLlJpHMTluXQ%3D%3D"
+                target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://github.com/fatoumai" target="_blank" class="social-icon"><i
+                  class="fab fa-github"></i></a>
+              <a href="mailto:fatoumaiga2006@gmail.com.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+              <a href="https://instagram.com/fatoumataa_m" target="_blank" class="social-icon"><i
+                  class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+          <!-- <div class="col-lg-4">
+            <h4 class="text-white mb-4">Contact</h4>
+            <p><i class="fas fa-envelope me-2"></i> contact@fatoumalamalga.com</p>
+            <p><i class="fas fa-phone me-2"></i> +1 (123) 456-7890</p>
+            <p><i class="fas fa-map-marker-alt me-2"></i> Ottawa, Canada</p>
+          </div> -->
+        </div>
+        <hr class="my-4 bg-light">
+        <div class="text-center">
+          <p class="mb-0">&copy; 2023 Fatoumala Malga. Tous droits réservés.</p>
+        </div>
+      </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <a href="#" class="back-to-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <!-- Modals pour les projets -->
+  <!-- TaskBloom Modal -->
+  <div class="modal fade project-modal" id="taskbloomModal" tabindex="-1" aria-labelledby="taskbloomModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="taskbloomModalLabel">TaskBloom - Gestion de tâches collaborative</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="project-video-container">
+            <!-- Remplacez cette iframe par votre vidéo de démonstration -->
+            <iframe class="project-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="TaskBloom Demo"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="project-details">
+            <h6>Description du projet</h6>
+            <h1>Anna</h1>
+            <p>TaskBloom est un outil collaboratif de gestion de tâches inspiré des solutions professionnelles comme
+              Trello et Asana. Il permet aux équipes de travailler efficacement grâce à un tableau Kanban interactif,
+              des fonctionnalités de planification Agile et un modèle freemium.</p>
+
+            <div class="project-features">
+              <h6>Fonctionnalités principales</h6>
+              <ul>
+                <li>Tableau Kanban interactif avec glisser-déposer</li>
+                <li>Gestion des utilisateurs et des permissions</li>
+                <li>Planification Agile avec sprints et rétrospectives</li>
+                <li>Notifications en temps réel</li>
+                <li>Modèle freemium avec fonctionnalités premium</li>
+              </ul>
+            </div>
+
+            <div class="project-links">
+              <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="fab fa-github me-1"></i> Code source</a>
+              <a href="#" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt me-1"></i> Voir le
+                projet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Racine Africaine Modal -->
+  <div class="modal fade project-modal" id="racineModal" tabindex="-1" aria-labelledby="racineModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="racineModalLabel">Racine Africaine - Promotion culturelle</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="project-video-container">
+            <!-- Remplacez cette iframe par votre vidéo de démonstration -->
+            <iframe class="project-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Racine Africaine Demo"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+          <div class="project-details">
+            <h6>Description du projet</h6>
+            <p>Racine Africaine est un site web moderne et responsive dédié à la promotion de la culture africaine. Il
+              présente des contenus culturels et artistiques à travers une interface élégante et intuitive.</p>
+
+            <div class="project-features">
+              <h6>Fonctionnalités principales</h6>
+              <ul>
+                <li>Design responsive adapté à tous les appareils</li>
+                <li>Galerie d'images et de vidéos culturelles</li>
+                <li>Blog intégré pour articles culturels</li>
+                <li>Formulaire de contact pour collaborations</li>
+                <li>Optimisation SEO pour une meilleure visibilité</li>
+              </ul>
+            </div>
+
+            <div class="project-links">
+              <a href="#" class="btn btn-sm btn-outline-primary me-2"><i class="fab fa-github me-1"></i> Code source</a>
+              <a href="#" class="btn btn-sm btn-primary"><i class="fas fa-external-link-alt me-1"></i> Voir le
+                projet</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ajoutez les autres modals de la même manière... -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS Animation -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Navbar background change on scroll
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 50) {
+        document.querySelector('.navbar').classList.add('navbar-solid');
+      } else {
+        document.querySelector('.navbar').classList.remove('navbar-solid');
+      }
+    });
+
+    // Back to top button
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 300) {
+        document.getElementById('backToTop').classList.add('show');
+      } else {
+        document.getElementById('backToTop').classList.remove('show');
+      }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a.nav-link').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        window.scrollTo({
+          top: target.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Arrêter la vidéo quand la modal se ferme
+    document.querySelectorAll('.project-modal').forEach(modal => {
+      modal.addEventListener('hidden.bs.modal', function () {
+        const iframe = this.querySelector('iframe');
+        if (iframe) {
+          const iframeSrc = iframe.src;
+          iframe.src = iframeSrc; // Recharger l'iframe pour arrêter la vidéo
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
